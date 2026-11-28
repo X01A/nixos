@@ -10,17 +10,24 @@
 # again; drop this back to buildGoModule once nixpkgs' Go catches up.
 buildGo127Module rec {
   pname = "ping-exporter";
-  version = "1.3.1";
+  version = "1.3.2";
 
   src = fetchFromGitHub {
     owner = "czerwonk";
     repo = "ping_exporter";
     # Upstream prefixed release tags with "v" starting in 1.2.0.
     rev = if lib.versionAtLeast version "1.2.0" then "v${version}" else version;
-    hash = "sha256-/fjegXtPh1PuQZtCItYXY2/yUxSWfmfFZyO/pL5GxjU=";
+    hash = "sha256-fBUF8QLg792H4PUXDTUAYjSQiXq/tdq/CDcDbi9Pd7A=";
   };
 
-  vendorHash = "sha256-i6iYQ0X35y5eIunVJChP55U3V21b8f5atqRB/8HTXC0=";
+  # 1.3.2 bumped the go.mod directive to `go 1.27.4`, which is newer than the
+  # Go 1.27.3 shipped by the pinned nixpkgs. Relax the patch level; drop this
+  # once nixpkgs' Go is at least 1.27.4.
+  postPatch = ''
+    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
+  '';
+
+  vendorHash = "sha256-UV0X73UhLFST7/q+qm7p5Iv1gsGi401GfwBKDfDQR1c=";
 
   meta = with lib; {
     description = "Prometheus exporter for ICMP echo requests";
