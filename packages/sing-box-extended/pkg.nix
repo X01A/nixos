@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "sing-box-extended";
-  version = "1.14.3-extended-2.7.3";
+  version = "1.14.6-extended-2.7.4";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "shtorm-7";
     repo = "sing-box-extended";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1xopWHom+RZLhjhScUpA3UFvS4DjJVaXc2zJcTnfcTQ=";
+    hash = "sha256-0phPuEAJOG5n22Yg28udIKeiYgoOhwsYu51Sp5ZZgtc=";
   };
 
-  vendorHash = "sha256-r51H+rVlK6wR+bdtQSPUNJAOCr1/Oy3wUeYPOyw2bEU=";
+  vendorHash = "sha256-MPPPgYDVIRayKkaBJ/ezFGDzCax4LdusTwXAhck4gCQ=";
 
   # The main preBuild needs vendored modules, so it must not run while
   # buildGoModule is producing the vendor fixed-output derivation.
