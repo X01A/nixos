@@ -6,13 +6,27 @@
   ...
 }:
 
-stdenv.mkDerivation rec {
-  pname = "mattermost-ent";
-  version = "12.1.0";
-  src = fetchurl {
-    url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
-    sha256 = "sha256-ov2n/rgl6nj/6PbxGirktCzZpndgZ0BOyCFps6phLvY=";
+let
+  version = "12.1.1";
+
+  srcs = {
+    x86_64-linux = {
+      url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
+      hash = "sha256-AutAmlTWdf5wIn4IyNfehiBndszBVbztsrR0I1kg4i8=";
+    };
+    aarch64-linux = {
+      url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-arm64.tar.gz";
+      hash = "sha256-qyddkXtwN7saNDj/tdKCxB65+k5oy09Tr06hGtKLDXM=";
+    };
   };
+in
+stdenv.mkDerivation {
+  pname = "mattermost-ent";
+  inherit version;
+
+  src = fetchurl (
+    srcs.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")
+  );
 
   inherit buildPhase;
 
