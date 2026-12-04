@@ -12,8 +12,8 @@ stdenvNoCC.mkDerivation rec {
   src = fetchFromGitHub ({
     owner = "misakaio";
     repo = pname;
-    rev = "b760a7759fade4497013de306759b92203f0685b";
-    sha256 = "sha256-vMrs2AZbETsNExmcMSagwmmYML05uDcrtowaFEks+tM=";
+    rev = "693585454135f6bca30c08915285cd7861068c04";
+    sha256 = "sha256-8PApEKzX6yD6wGvn/nOOslwvfr+ILboFqUhomGJfzz0=";
   });
 
   phases = [ "installPhase" ];
