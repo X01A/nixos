@@ -22,33 +22,45 @@
 
 let
   pname = "antigravity-manager";
-  version = "5.0.6-beta.3";
+  version = "5.0.6-beta.4";
 
   src = fetchFromGitHub {
     owner = "lbjlaq";
     repo = "Antigravity-Manager";
     tag = "v${version}";
-    hash = "sha256-p+k3S4k1zYbPqiOfLk0r5D7FtbLMX+RaacA9KIW/m2k=";
+    hash = "sha256-KP9lMU3sOTv/ZHHr+sOjqsLeVyjoRcVz5DTAylgoF8U=";
   };
 
   # React/Vite frontend. The same asset tree is embedded into the Tauri binary
   # (custom-protocol feature) and installed to share/antigravity/dist so that
   # headless mode can serve the web UI from disk.
-  frontend = buildNpmPackage {
-    pname = "${pname}-frontend";
-    inherit version src;
+  frontend = buildNpmPackage (
+    {
+      pname = "${pname}-frontend";
+      inherit version src;
 
-    npmDepsHash = "sha256-+UBhX3bp6gNpAXI/udlI1Iv8T9NLTBXR2rcGEBel03k=";
-    # upstream pins this in .npmrc as well
-    npmFlags = [ "--legacy-peer-deps" ];
+      npmDepsHash = "sha256-UNgMwiRgF4DDRrmYlotbTrNuogoz5bF2XV+sPvNJkX0=";
+      # upstream pins this in .npmrc as well
+      npmFlags = [ "--legacy-peer-deps" ];
 
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out
-      cp -r dist $out/dist
-      runHook postInstall
-    '';
-  };
+      installPhase = ''
+        runHook preInstall
+        mkdir -p $out
+        cp -r dist $out/dist
+        runHook postInstall
+      '';
+    }
+    // lib.optionalAttrs stdenv.hostPlatform.isAarch64 {
+      # QEMU's user-mode emulation cannot execute some of the instructions V8's
+      # JIT emits, which crashes npm while installing dependencies on an
+      # emulated aarch64 builder. Disable the JIT for the install step only;
+      # Vite relies on WebAssembly, so restore normal Node for the build step.
+      env.NODE_OPTIONS = "--jitless";
+      preBuild = ''
+        unset NODE_OPTIONS
+      '';
+    }
+  );
 
   # rquest pulls in boring-sys2 with the `pq-experimental` feature, i.e. it
   # wants its patched BoringSSL snapshot. boring-sys2 normally patches and
