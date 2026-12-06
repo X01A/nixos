@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "chnroutes2";
-  version = "0-unstable-2026-12-05";
+  version = "0-unstable-2026-12-06";
 
   src = fetchFromGitHub ({
     owner = "misakaio";
     repo = pname;
-    rev = "ee0c2548af2990d840ce6ab36e87e7f54b20857e";
-    sha256 = "sha256-RKvq4bS8UGtuwuOYStjKzE26SlbkBGAOFlg7THJGmqU=";
+    rev = "c5fbe137a93426003abdd203d751d65ecc9e947d";
+    sha256 = "sha256-USPxuOmvLAhddVevxphD6p7nm3ViA92RtkKixdevJFw=";
   });
 
   phases = [ "installPhase" ];
