@@ -10,11 +10,11 @@ let
 in
 python3Packages.buildPythonApplication rec {
   pname = "tccli";
-  version = "3.1.215.1";
+  version = "3.1.216.1";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-rhO1q77gk75D50dNSikU63OdF33W/Sn+WfICsdE6cKU=";
+    hash = "sha256-3GEnZfe4JkKOFevhiQkkwvvrxOhKxY43/tMU6f+wKAg=";
   };
 
   propagatedBuildInputs = with python3Packages; [
