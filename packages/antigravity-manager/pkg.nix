@@ -22,13 +22,13 @@
 
 let
   pname = "antigravity-manager";
-  version = "5.0.6-beta.4";
+  version = "5.0.6";
 
   src = fetchFromGitHub {
     owner = "lbjlaq";
     repo = "Antigravity-Manager";
     tag = "v${version}";
-    hash = "sha256-KP9lMU3sOTv/ZHHr+sOjqsLeVyjoRcVz5DTAylgoF8U=";
+    hash = "sha256-AUgXvlFUE43lxbw04yTWZfZM9FtKHP5vwYUu+d2iAo8=";
   };
 
   # React/Vite frontend. The same asset tree is embedded into the Tauri binary
@@ -39,7 +39,7 @@ let
       pname = "${pname}-frontend";
       inherit version src;
 
-      npmDepsHash = "sha256-UNgMwiRgF4DDRrmYlotbTrNuogoz5bF2XV+sPvNJkX0=";
+      npmDepsHash = "sha256-pSdKO+9nv+MIT9AxOoZslMZRE4Ea/FPw42dfOTAOOL8=";
       # upstream pins this in .npmrc as well
       npmFlags = [ "--legacy-peer-deps" ];
 
