@@ -2,14 +2,14 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "yacd-meta";
-  version = "0.8.0-unstable-2026-12-07";
+  version = "0.9.0-unstable-2026-12-07";
 
   src = fetchFromGitHub {
     owner = "MetaCubeX";
     repo = "Yacd-meta";
-    rev = "228e8f33f4ebd0a5364cdf83dc34381c8cb59505";
+    rev = "2d67ebfab3a8cd6cda6bd938366565d457f34768";
     fetchSubmodules = true;
-    sha256 = "sha256-zuyYLGKsrBhPpPuCsKZhY9750+LBOo0izMZKJClQT8Q=";
+    sha256 = "sha256-jCDnrtTPK7oejGx4Lv3OL9/A2bS3Mtipo/btuL7oQYg=";
   };
 
   installPhase = ''
