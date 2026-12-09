@@ -2,14 +2,14 @@
 
 stdenv.mkDerivation rec {
   pname = "mmdb-ipip";
-  version = "202612070854-unstable-2026-12-07";
+  version = "202612070854-unstable-2026-12-09";
   src = fetchgit {
     url = "https://github.com/alecthw/mmdb_china_ip_list.git";
-    rev = "afa5d0ffa87fe04eabddee57e0d5e172ba49d894";
+    rev = "a68be2b9315376fbb6c0ad408742045cee0005cf";
     fetchSubmodules = true;
     deepClone = false;
     leaveDotGit = false;
-    sha256 = "sha256-ai3L0JhIjL8MeGIagtrLTrFg/CbBcZPWYMgjNZ4LuOY=";
+    sha256 = "sha256-AWTN/J0UkXXBBUViS+j2HZ3GQlsXtbzw4Lnw9yXJxk8=";
   };
   installPhase = ''
     install -m 755 Country.mmdb $out
