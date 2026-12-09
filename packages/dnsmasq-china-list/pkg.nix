@@ -12,9 +12,9 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub ({
     owner = "felixonmars";
     repo = "dnsmasq-china-list";
-    rev = "28e4bf38555ebe5af7a35b0512b994ff5002a657";
+    rev = "69161c2efcdcdab54333821b60829f33f38ec2db";
     fetchSubmodules = true;
-    sha256 = "sha256-mc1j0LFiHT57jpn2tk5sbNS90slK6gRus/c8DiYr+gA=";
+    sha256 = "sha256-brzsi5ZKL2+BGNtNKrMeL6yM7h71I01zvAY4amV2BTo=";
   });
 
   phases = "installPhase";
