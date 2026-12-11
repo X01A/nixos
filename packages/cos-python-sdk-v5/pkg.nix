@@ -10,12 +10,12 @@ python3Packages.buildPythonPackage rec {
   # The sdist is published as "cos_python_sdk_v5", while the project name is
   # "cos-python-sdk-v5"; keep pname normalized so the metadata check passes.
   pname = "cos-python-sdk-v5";
-  version = "1.9.46";
+  version = "1.9.47";
 
   src = fetchPypi {
     pname = "cos_python_sdk_v5";
     inherit version;
-    hash = "sha256-2ETmwhlhWoB6lFX6P5fqRBrQHPrAHVt83YyYfciia2U=";
+    hash = "sha256-0IEUg7fGJ5riYOAsgMgEdHXXpXJCJEb4mnqftNMejh0=";
   };
 
   propagatedBuildInputs = with python3Packages; [
