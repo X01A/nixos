@@ -6,10 +6,10 @@
 
 stdenv.mkDerivation rec {
   pname = "cloudreve";
-  version = "4.19.1";
+  version = "4.20.0";
   src = fetchurl {
     url = "https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_linux_amd64.tar.gz";
-    sha256 = "sha256-KHofWa2xJJrxXNVQsZHS+nETK/0SX+rYV48gFSxLmd4=";
+    sha256 = "sha256-FiSU70oPOI0uiGhKl8wpENSq7uVAruEsQdqhC2j23WQ=";
   };
 
   phases = "installPhase";
