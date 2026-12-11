@@ -7,16 +7,16 @@
 }:
 
 let
-  version = "12.1.1";
+  version = "12.2.0";
 
   srcs = {
     x86_64-linux = {
       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
-      hash = "sha256-AutAmlTWdf5wIn4IyNfehiBndszBVbztsrR0I1kg4i8=";
+      hash = "sha256-fpamAiLv2HGC5iXHy5vt2UWeGB8fp1y4nOgR8poGQP0=";
     };
     aarch64-linux = {
       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-arm64.tar.gz";
-      hash = "sha256-qyddkXtwN7saNDj/tdKCxB65+k5oy09Tr06hGtKLDXM=";
+      hash = "sha256-DvRG87+D9RyDICs8GtMGZKIPYFMaStv9pIsEAsaalF8=";
     };
   };
 in
