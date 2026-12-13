@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "dnsmasq-china-list";
-  version = "0-unstable-2026-12-11";
+  version = "0-unstable-2026-12-12";
   src = fetchFromGitHub ({
     owner = "felixonmars";
     repo = "dnsmasq-china-list";
-    rev = "5fda1020c097228b488666d2c8750d1a1a600ccb";
+    rev = "a1d0af0dba014c461a8f545418951e4e6e0e7bd7";
     fetchSubmodules = true;
-    sha256 = "sha256-zjnQO8ry54m5pycmLRNyM7z33Vo3Ij6M++PoTs8tWro=";
+    sha256 = "sha256-33IdYDjen40RPFWcwz7njLFPySR3Rf6ZNBpRyBVBoxw=";
   });
 
   phases = "installPhase";
