@@ -2,7 +2,7 @@
 
 stdenv.mkDerivation rec {
   pname = "mmdb-ipip";
-  version = "202612111733-unstable-2026-12-11";
+  version = "202612070854-unstable-2026-12-11";
   src = fetchgit {
     url = "https://github.com/alecthw/mmdb_china_ip_list.git";
     rev = "59293008af17ec7ee8e2b86556708f6b8b374f44";
