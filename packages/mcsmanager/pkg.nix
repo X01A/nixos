@@ -8,10 +8,10 @@
   ...
 }:
 let
-  version = "10.22.2";
+  version = "10.22.3";
   src = fetchzip {
     url = "https://github.com/MCSManager/MCSManager/releases/download/v${version}/mcsmanager_linux_release.tar.gz";
-    sha256 = "sha256-oZQqhgGwwiOmDYTyXCV9kl34oLN5akaHB9siurzZ+KU=";
+    sha256 = "sha256-HIo1N2pTtpXyf+0WFAegNbxzwADyfae9l9511PhjaBM=";
   };
 
   pname = "mcsmanager";
@@ -32,8 +32,8 @@ let
       '';
     };
 
-  daemonNodeModules = makeNodeModules "daemon" "sha256-Fh0+AvVicqs/WDj+KC7sU8rsLW1Brn1/jPd4YxDs1Zo=";
-  webNodeModuels = makeNodeModules "web" "sha256-EQMREEQajqfpe34P3bm2K6Qo58T3snOhBwq78mrIxzA=";
+  daemonNodeModules = makeNodeModules "daemon" "sha256-MkAgIdgSAsd5TEjMFRUUtGy3L5qUFMsyh1oMetBt5XM=";
+  webNodeModuels = makeNodeModules "web" "sha256-hWwAKSwBY23lhGIwyQ4bVXyYy75K094zB68Dwcm7eX0=";
 in
 stdenvNoCC.mkDerivation rec {
   inherit pname version src;
