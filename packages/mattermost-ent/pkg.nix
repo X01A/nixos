@@ -7,12 +7,12 @@
 }:
 
 let
-  version = "12.2.0";
+  version = "12.2.1";
 
   srcs = {
     x86_64-linux = {
       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
-      hash = "sha256-fpamAiLv2HGC5iXHy5vt2UWeGB8fp1y4nOgR8poGQP0=";
+      hash = "sha256-eE+4fRo7BKuv9GP9yae5zcQYMIgHNWH945IETTC3Xu0=";
     };
     aarch64-linux = {
       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-arm64.tar.gz";
