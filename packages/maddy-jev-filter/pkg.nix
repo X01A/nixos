@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maddy-jev-filter";
-  version = "0-unstable-2026-11-10";
+  version = "0-unstable-2026-12-18";
 
   src = fetchFromGitHub {
     owner = "lesderid";
     repo = "maddy-jev-filter";
-    rev = "8d3dc13762d2b060577aa3fd2ef7258a2a798c90";
-    hash = "sha256-jjB2h50g7fvi1GU0SD9l6e25CTGBmuNVEwwTeWXKraA=";
+    rev = "5eea8ed0c2d85840cb764d1a4c757d9f9c9c560a";
+    hash = "sha256-Js0HoJ5cdYcpZZtQg/4njuUaUSbCtjj25N9v8CDdnwY=";
   };
 
   nativeBuildInputs = [ ldc ];
