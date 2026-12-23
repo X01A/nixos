@@ -7,9 +7,9 @@ stdenvNoCC.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "MetaCubeX";
     repo = "Yacd-meta";
-    rev = "5cbf7cb2021d146aa04114af10825194ee3a3cfe";
+    rev = "4ca0ede71deccdcf1d7db8a668e8280d5c0f297d";
     fetchSubmodules = true;
-    sha256 = "sha256-2EicQdIfH38pIPsC/gNtWiMpU8lyXxOMCVnNLtasuzs=";
+    sha256 = "sha256-cLqiRWlrQljl6FjfIG8Ht9Fxf7JmOrY+uhdxxHI6WPo=";
   };
 
   installPhase = ''
