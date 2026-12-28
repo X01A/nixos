@@ -1,7 +1,7 @@
 {
-  version = "19.1.0";
+  version = "18.11.10";
   hash = {
-    x86_64-linux = "sha256-D1xRFwfHwadmezvn4+kZLArIA4iGVogxgV7bpcd8yhM=";
-    aarch64-linux = "sha256-Un3kmYJD5neZNCbigbnugXWOOPuPjd8CwRVclNULbO0=";
+    x86_64-linux = "sha256-FGi2CxrSsWa7CGk6L56z8+/di2I+GVWQ2DfxTSMYOp0=";
+    aarch64-linux = "sha256-HxCKzkU/kb1YbF5JijNlaFKbpIogEawyByH4lgP9oeY=";
   };
 }
