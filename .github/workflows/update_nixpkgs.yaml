@@ -1,0 +1,141 @@
+name: Update nixpkgs
+
+on:
+  schedule:
+    # Every day at 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-nixpkgs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      old_rev: ${{ steps.update.outputs.old_rev }}
+      new_rev: ${{ steps.update.outputs.new_rev }}
+      head_sha: ${{ steps.update.outputs.head_sha }}
+      pr: ${{ steps.pr.outputs.pr }}
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: master
+        fetch-depth: 0
+
+    - name: Install Nix
+      uses: DeterminateSystems/nix-installer-action@main
+      with:
+        extra-conf: |
+          experimental-features = nix-command flakes
+          substituters = https://attic.indexyz.me/indexyz https://indexyz.cachix.org https://cache.nixos.org/
+          trusted-public-keys = indexyz:XxexOMK+bHXR2slT4A9wnJg00EZFXCUYqlUhlEEGQEc= indexyz.cachix.org-1:biBEnuZ4vTSsVMr8anZls+Lukq8w4zTHAK8/p+fdaJQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+
+    - name: Update nixpkgs
+      id: update
+      run: |
+        set -euo pipefail
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+        old_rev=$(jq -r '.nodes.nixpkgs.locked.rev' flake.lock)
+        new_rev=$(curl -fsSL --retry 3 https://yet.nixoscn.org/l)
+        nix flake lock --override-input nixpkgs "github:NixOS/nixpkgs/${new_rev}"
+
+        {
+          echo "old_rev=${old_rev}"
+          echo "new_rev=${new_rev}"
+        } >> "$GITHUB_OUTPUT"
+
+        if git diff --quiet -- flake.lock; then
+          echo "updated=false" >> "$GITHUB_OUTPUT"
+          echo "nixpkgs is already at ${old_rev}"
+          exit 0
+        fi
+
+        echo "updated=true" >> "$GITHUB_OUTPUT"
+        {
+          echo "### nixpkgs update"
+          echo
+          echo "- Previous: \`${old_rev}\`"
+          echo "- New: \`${new_rev}\`"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        git checkout -B update-nixpkgs
+        git add flake.lock
+        git commit -m "chore(nixpkgs): bump ${old_rev:0:12} -> ${new_rev:0:12}"
+        git push --force origin "HEAD:refs/heads/update-nixpkgs"
+
+        head_sha=$(git rev-parse HEAD)
+        echo "head_sha=${head_sha}" >> "$GITHUB_OUTPUT"
+
+    - name: Create or update pull request
+      id: pr
+      if: steps.update.outputs.updated == 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+        BRANCH: update-nixpkgs
+        OLD_REV: ${{ steps.update.outputs.old_rev }}
+        NEW_REV: ${{ steps.update.outputs.new_rev }}
+      run: |
+        set -euo pipefail
+        title='chore(nixpkgs): update flake.lock'
+        body=$(cat <<EOF
+        Automated nixpkgs update.
+
+        - Previous: \`${OLD_REV}\`
+        - New: \`${NEW_REV}\`
+
+        The [nix eval](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) check evaluates this change. It is merged into master automatically when the check passes.
+        EOF
+        )
+
+        pr=$(gh pr list --head "$BRANCH" --base master --state open --json number --jq '.[0].number // empty')
+        if [ -z "$pr" ]; then
+          pr_url=$(gh pr create --base master --head "$BRANCH" --title "$title" --body "$body")
+          pr=${pr_url##*/}
+        else
+          gh pr edit "$pr" --title "$title" --body "$body"
+        fi
+        echo "pr=${pr}" >> "$GITHUB_OUTPUT"
+
+  eval:
+    needs: update
+    if: needs.update.outputs.updated == 'true'
+    uses: ./.github/workflows/eval.yaml
+    with:
+      ref: ${{ needs.update.outputs.head_sha }}
+
+  merge:
+    needs: [update, eval]
+    if: needs.update.outputs.updated == 'true' && needs.eval.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+    - name: Merge evaluated pull request
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+        PR: ${{ needs.update.outputs.pr }}
+        EXPECTED_SHA: ${{ needs.update.outputs.head_sha }}
+        BRANCH: update-nixpkgs
+      run: |
+        set -euo pipefail
+        if [ -z "$PR" ] || [ -z "$EXPECTED_SHA" ]; then
+          echo "Missing PR number or evaluated commit" >&2
+          exit 1
+        fi
+        gh pr merge "$PR" --merge --match-head-commit "$EXPECTED_SHA"
+        gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/${BRANCH}" || true
