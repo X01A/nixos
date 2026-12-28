@@ -9,3 +9,5 @@ for system in x86_64-linux aarch64-linux; do
   nix flake check --no-build --no-write-lock-file --system "${system}"
   echo "::endgroup::"
 done
+
+# trigger test
