@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   inherit version;
 
   src = fetchurl (
-    srcs.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")
+    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
   );
 
   inherit buildPhase;

@@ -80,7 +80,7 @@ in
         boot.extraModulePackages = lib.optional (lib.versionOlder config.boot.kernelPackages.kernel.version "5.6") config.boot.kernelPackages.wireguard;
         boot.kernelModules = [ "wireguard" ];
       })
-      (lib.mkIf (pkgs.system == "x86_64-linux") {
+      (lib.mkIf (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         environment.systemPackages = with pkgs; [
           i7z
         ];

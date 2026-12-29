@@ -21,7 +21,7 @@ let
         sha256 = hash.aarch64-linux;
       };
     }
-    ."${stdenv.system}" or (throw "Unsupported system");
+    ."${stdenv.hostPlatform.system}" or (throw "Unsupported system");
 in
 stdenv.mkDerivation {
   pname = "teleport-ent";
