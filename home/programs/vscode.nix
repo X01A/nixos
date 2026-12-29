@@ -38,8 +38,6 @@ let
       mkhl.direnv
       jnoortheen.nix-ide
       vue.volar
-      github.copilot
-      github.copilot-chat
     ]
   );
 in
